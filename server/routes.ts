@@ -175,6 +175,82 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // GET /api/dashboard/stats - Get detailed dashboard statistics
+  app.get("/api/dashboard/stats", async (req, res) => {
+    try {
+      const allCves = await storage.getAllCVEs();
+      const totalCves = allCves.length;
+      
+      // Calculate severity breakdown
+      const severityBreakdown = {
+        critical: 0,
+        high: 0,
+        medium: 0,
+        low: 0,
+        none: 0
+      };
+      
+      // Calculate OS breakdown
+      const osBreakdown = {
+        windows: 0,
+        linux: 0,
+        macos: 0,
+        android: 0,
+        ios: 0,
+        unix: 0,
+        other: 0
+      };
+      
+      allCves.forEach(cve => {
+        // Severity breakdown
+        if (cve.cvssScore) {
+          if (cve.cvssScore >= 9.0) severityBreakdown.critical++;
+          else if (cve.cvssScore >= 7.0) severityBreakdown.high++;
+          else if (cve.cvssScore >= 4.0) severityBreakdown.medium++;
+          else severityBreakdown.low++;
+        } else {
+          severityBreakdown.none++;
+        }
+        
+        // OS breakdown
+        const osNames = cve.operatingSystems || [];
+        osNames.forEach(os => {
+          const osLower = os.toLowerCase();
+          if (osLower.includes('windows')) osBreakdown.windows++;
+          else if (osLower.includes('linux')) osBreakdown.linux++;
+          else if (osLower.includes('macos') || osLower.includes('mac_os')) osBreakdown.macos++;
+          else if (osLower.includes('android')) osBreakdown.android++;
+          else if (osLower.includes('ios')) osBreakdown.ios++;
+          else if (osLower.includes('unix')) osBreakdown.unix++;
+          else osBreakdown.other++;
+        });
+      });
+      
+      // Get recent CVEs count (last 7 days)
+      const sevenDaysAgo = new Date();
+      sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 7);
+      const recentCves = allCves.filter(cve => 
+        new Date(cve.publishedDate) > sevenDaysAgo
+      ).length;
+      
+      const stats = await storage.getAPIStats();
+      
+      res.json({
+        totalCves,
+        severityBreakdown,
+        osBreakdown,
+        recentCves,
+        lastUpdate: stats.lastUpdate
+      });
+    } catch (error) {
+      console.error("Get dashboard stats error:", error);
+      res.status(500).json({ 
+        error: "Failed to get dashboard statistics", 
+        message: error instanceof Error ? error.message : "Unknown error" 
+      });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }
