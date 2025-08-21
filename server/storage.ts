@@ -18,6 +18,7 @@ export interface IStorage {
   // API Stats
   getAPIStats(): Promise<APIStats>;
   updateAPIStats(stats: Partial<APIStats>): Promise<APIStats>;
+  getAllCVEs(): Promise<CVERecord[]>;
 }
 
 export class MemStorage implements IStorage {
@@ -103,10 +104,11 @@ export class MemStorage implements IStorage {
       cvssScore: cve.cvssScore ?? null,
       cvssSeverity: cve.cvssSeverity ?? null,
       cvssVector: cve.cvssVector ?? null,
-      affectedProducts: Array.isArray(cve.affectedProducts) ? cve.affectedProducts : [],
-      cpeNames: Array.isArray(cve.cpeNames) ? cve.cpeNames : [],
-      operatingSystems: Array.isArray(cve.operatingSystems) ? cve.operatingSystems : [],
-      references: Array.isArray(cve.references) ? cve.references : []
+      affectedProducts: Array.isArray(cve.affectedProducts) ? cve.affectedProducts as any[] : [],
+      cpeNames: Array.isArray(cve.cpeNames) ? cve.cpeNames as string[] : [],
+      operatingSystems: Array.isArray(cve.operatingSystems) ? cve.operatingSystems as string[] : [],
+      references: Array.isArray(cve.references) ? cve.references as any[] : [],
+      rawData: cve.rawData || {}
     };
     this.cves.set(id, record);
     return record;
@@ -125,6 +127,10 @@ export class MemStorage implements IStorage {
   async updateAPIStats(stats: Partial<APIStats>): Promise<APIStats> {
     this.apiStats = { ...this.apiStats, ...stats };
     return this.apiStats;
+  }
+
+  async getAllCVEs(): Promise<CVERecord[]> {
+    return Array.from(this.cves.values());
   }
 }
 
