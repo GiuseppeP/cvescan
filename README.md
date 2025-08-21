@@ -1,6 +1,6 @@
-# CVE Database Explorer
+# CVEScan
 
-A comprehensive web application for exploring Common Vulnerabilities and Exposures (CVE) records with advanced filtering, search capabilities, and real-time statistics dashboard.
+A powerful web application for scanning and exploring Common Vulnerabilities and Exposures (CVE) records with advanced filtering, search capabilities, and real-time statistics dashboard.
 
 ## 🚀 Features
 
@@ -55,8 +55,8 @@ A comprehensive web application for exploring Common Vulnerabilities and Exposur
 
 1. Clone the repository:
 ```bash
-git clone <your-github-repo-url>
-cd cve-database-explorer
+git clone https://github.com/yourusername/cvescan.git
+cd cvescan
 ```
 
 2. Install dependencies:
@@ -106,7 +106,7 @@ NVD_API_KEY=your_api_key_here
 ## 📁 Project Structure
 
 ```
-cve-database-explorer/
+cvescan/
 ├── client/                 # Frontend React application
 │   ├── src/
 │   │   ├── components/     # Reusable UI components

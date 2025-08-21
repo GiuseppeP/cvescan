@@ -1,8 +1,8 @@
-# CVE Explorer Application
+# CVEScan Application
 
 ## Overview
 
-This is a full-stack CVE (Common Vulnerabilities and Exposures) explorer application that allows users to search, filter, and analyze cybersecurity vulnerabilities. The application provides a comprehensive dashboard for browsing CVE records with advanced search capabilities, severity filtering, and operating system categorization. It integrates with the National Vulnerability Database (NVD) API to fetch real-time vulnerability data while maintaining local storage for performance and offline capabilities.
+This is a full-stack CVE (Common Vulnerabilities and Exposures) scanning application that allows users to search, filter, and analyze cybersecurity vulnerabilities. The application provides a comprehensive dashboard for browsing CVE records with advanced search capabilities, severity filtering, and operating system categorization. It integrates with the National Vulnerability Database (NVD) API to fetch real-time vulnerability data while maintaining local storage for performance and offline capabilities.
 
 ## User Preferences
 
